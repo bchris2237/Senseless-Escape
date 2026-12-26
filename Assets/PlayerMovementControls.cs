@@ -28,6 +28,12 @@ public class PlayerMovement : MonoBehaviour
     [Header("References")]
     public UnityEngine.UI.Slider healthSlider;
 
+    [Header("Healing Settings")]
+    public bool canHealWhileSafe = true;
+    public float normalHealRate = 8f;
+    public float hardcoreHealRate = 10f;
+    public LayerMask safeZoneMask = 0;
+
     private CharacterController controller;
     private Vector3 velocity;
     private bool isGrounded;
@@ -74,6 +80,30 @@ public class PlayerMovement : MonoBehaviour
         MoveCharacter();
         ApplyGravity();
         HandleInteraction();
+        HandleHealing();
+    }
+
+    void HandleHealing()
+    {
+        if (currentHealth >= maxHealth) return;
+
+        bool inSafeZone = false;
+        if (safeZoneMask != 0)
+        {
+            Collider[] colliders = Physics.OverlapSphere(transform.position, 1f, safeZoneMask);
+            inSafeZone = colliders.Length > 0;
+        }
+
+        if (canHealWhileSafe || inSafeZone)
+        {
+            float healRate = isHardcore ? hardcoreHealRate : normalHealRate;
+            int healAmount = Mathf.RoundToInt((healRate * Time.deltaTime) * (maxHealth / 3f));
+
+            if (healAmount > 0)
+            {
+                Heal(healAmount);
+            }
+        }
     }
 
     void HandleMouseLook()
