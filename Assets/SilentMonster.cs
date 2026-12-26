@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(UnityEngine.AI.NavMeshAgent))]
@@ -59,12 +60,13 @@ public class SilentMonster : MonoBehaviour
 
     void OnPlayerAttemptVoice()
     {
-        hasVoiceTrigger = true;
-        Invoke("ResetVoiceTrigger", voiceDetectionDelay);
+        StartCoroutine(VoiceTriggerRoutine());
     }
 
-    void ResetVoiceTrigger()
+    IEnumerator VoiceTriggerRoutine()
     {
+        hasVoiceTrigger = true;
+        yield return new WaitForSeconds(voiceDetectionDelay);
         hasVoiceTrigger = false;
     }
 
