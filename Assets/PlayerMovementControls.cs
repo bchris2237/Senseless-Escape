@@ -54,6 +54,11 @@ public class PlayerMovement : MonoBehaviour
         currentHealth = maxHealth;
         currentLives = maxLives;
 
+        if (cameraTarget == null)
+        {
+            cameraTarget = Camera.main.transform;
+        }
+
         if (cameraTarget != null)
         {
             Cursor.lockState = CursorLockMode.Locked;
