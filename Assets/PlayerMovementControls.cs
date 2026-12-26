@@ -9,6 +9,10 @@ public class PlayerMovement : MonoBehaviour
     public float crouchSpeed = 2f;
     public float gravity = -9.81f;
 
+    [Header("Mouse Look Settings")]
+    public float mouseSensitivity = 100f;
+    public Transform cameraTarget;
+
     [Header("Interaction Settings")]
     public float interactionRange = 3f;
     public LayerMask interactableMask = 1;
@@ -30,11 +34,16 @@ public class PlayerMovement : MonoBehaviour
     private bool isSprinting;
     private bool isCrouching;
     private float originalHeight;
+    private float originalWalkSpeed;
+
+    private float xRotation = 0f;
+    private float yRotation = 0f;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
         originalHeight = controller.height;
+        originalWalkSpeed = walkSpeed;
 
         if (isHardcore)
         {
@@ -44,15 +53,38 @@ public class PlayerMovement : MonoBehaviour
 
         currentHealth = maxHealth;
         currentLives = maxLives;
+
+        if (cameraTarget != null)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            xRotation = cameraTarget.localEulerAngles.x;
+        }
     }
 
     void Update()
     {
+        HandleMouseLook();
         HandleInput();
         CheckGrounded();
         MoveCharacter();
         ApplyGravity();
         HandleInteraction();
+    }
+
+    void HandleMouseLook()
+    {
+        if (cameraTarget == null) return;
+
+        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
+        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
+
+        yRotation += mouseX;
+        yRotation = Mathf.Clamp(yRotation, -360f, 360f);
+        transform.rotation = Quaternion.Euler(0, yRotation, 0);
+
+        xRotation -= mouseY;
+        xRotation = Mathf.Clamp(xRotation, -90f, 90f);
+        cameraTarget.localRotation = Quaternion.Euler(xRotation, 0, 0);
     }
 
     void CheckGrounded()
@@ -82,12 +114,12 @@ public class PlayerMovement : MonoBehaviour
         if (isCrouching)
         {
             controller.height = originalHeight / 2f;
-            controller.center = new Vector3(0, controller.height / 2f, 0);
+            controller.center = Vector3.up * (controller.height / 2f);
         }
         else
         {
             controller.height = originalHeight;
-            controller.center = new Vector3(0, controller.height / 2f, 0);
+            controller.center = Vector3.up * (controller.height / 2f);
         }
 
         float targetSpeed = walkSpeed;
