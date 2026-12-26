@@ -16,17 +16,25 @@ public class SilentMonster : MonoBehaviour
     public float minPatrolDelay = 1f;
     public float maxPatrolDelay = 3f;
 
+    [Header("Damage Settings")]
+    public float damageRadius = 1.5f;
+    public int damagePerHit = 33;
+    public float damageCooldown = 1f;
+
     private UnityEngine.AI.NavMeshAgent agent;
     private Transform player;
+    private PlayerMovement playerScript;
     private int currentPatrolIndex = 0;
     private float nextPatrolTime;
     private Vector3 lastPatrolPoint;
     private bool hasVoiceTrigger = false;
+    private float lastDamageTime;
 
     void Start()
     {
         agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
         player = FindObjectOfType<PlayerMovement>().transform;
+        playerScript = FindObjectOfType<PlayerMovement>();
         nextPatrolTime = Time.time + Random.Range(minPatrolDelay, maxPatrolDelay);
         if (patrolPoints.Length > 0)
             GoToNextPatrolPoint();
@@ -42,6 +50,8 @@ public class SilentMonster : MonoBehaviour
         {
             Patrol();
         }
+
+        CheckForDamage();
     }
 
     bool IsPlayerInVisionCone()
@@ -81,6 +91,20 @@ public class SilentMonster : MonoBehaviour
         agent.SetDestination(player.position);
     }
 
+    void CheckForDamage()
+    {
+        float distance = Vector3.Distance(transform.position, player.position);
+
+        if (distance <= damageRadius && Time.time - lastDamageTime >= damageCooldown)
+        {
+            if (playerScript != null && playerScript.currentHealth > 0)
+            {
+                playerScript.TakeDamage(damagePerHit);
+                lastDamageTime = Time.time;
+            }
+        }
+    }
+
     void Patrol()
     {
         agent.speed = patrolSpeed;
@@ -101,11 +125,6 @@ public class SilentMonster : MonoBehaviour
         }
 
         agent.SetDestination(patrolPoints[currentPatrolIndex]);
-    }
-
-    bool IsCurrentlyPatrolling()
-    {
-        return agent.speed == patrolSpeed && patrolPoints.Length > 0;
     }
 
     void GoToNextPatrolPoint()
@@ -130,5 +149,8 @@ public class SilentMonster : MonoBehaviour
             Gizmos.color = Color.magenta;
             Gizmos.DrawRay(transform.position + Vector3.up * 1.6f, forward);
         }
+
+        Gizmos.color = Color.magenta;
+        Gizmos.DrawWireSphere(transform.position, damageRadius);
     }
 }

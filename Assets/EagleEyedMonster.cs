@@ -18,16 +18,24 @@ public class EagleEyedMonster : MonoBehaviour
     public float minPatrolDelay = 1f;
     public float maxPatrolDelay = 3f;
 
+    [Header("Damage Settings")]
+    public float damageRadius = 1.5f;
+    public int damagePerHit = 33;
+    public float damageCooldown = 1f;
+
     private UnityEngine.AI.NavMeshAgent agent;
     private Transform player;
+    private PlayerMovement playerScript;
     private int currentPatrolIndex = 0;
     private float nextPatrolTime;
     private Vector3 lastPatrolPoint;
+    private float lastDamageTime;
 
     void Start()
     {
         agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
         player = FindObjectOfType<PlayerMovement>().transform;
+        playerScript = FindObjectOfType<PlayerMovement>();
         nextPatrolTime = Time.time + Random.Range(minPatrolDelay, maxPatrolDelay);
         if (patrolPoints.Length > 0)
             GoToNextPatrolPoint();
@@ -43,6 +51,8 @@ public class EagleEyedMonster : MonoBehaviour
         {
             Patrol();
         }
+
+        CheckForDamage();
     }
 
     bool IsPlayerVisible()
@@ -85,6 +95,20 @@ public class EagleEyedMonster : MonoBehaviour
     {
         agent.speed = chaseSpeed;
         agent.SetDestination(player.position);
+    }
+
+    void CheckForDamage()
+    {
+        float distance = Vector3.Distance(transform.position, player.position);
+
+        if (distance <= damageRadius && Time.time - lastDamageTime >= damageCooldown)
+        {
+            if (playerScript != null && playerScript.currentHealth > 0)
+            {
+                playerScript.TakeDamage(damagePerHit);
+                lastDamageTime = Time.time;
+            }
+        }
     }
 
     void Patrol()
@@ -137,5 +161,8 @@ public class EagleEyedMonster : MonoBehaviour
             Gizmos.DrawRay(transform.position + Vector3.up * 1.6f, left);
             Gizmos.DrawRay(transform.position + Vector3.up * 1.6f, right);
         }
+
+        Gizmos.color = Color.magenta;
+        Gizmos.DrawWireSphere(transform.position, damageRadius);
     }
 }
