@@ -20,9 +20,14 @@ public class SilentMonster : MonoBehaviour
     public float damageRadius = 1.5f;
     public float damageCooldown = 1f;
 
+    [Header("Impairment Detection")]
+    public float blindVisionDetection = 2f;
+    public float muteVoiceImitationWindow = 3f;
+    public float deafReducedDetection = 0.6f;
+
     private UnityEngine.AI.NavMeshAgent agent;
     private Transform player;
-    private PlayerMovement playerScript;
+    private BasePlayerMovement playerScript;
     private int currentPatrolIndex = 0;
     private float nextPatrolTime;
     private Vector3 lastPatrolPoint;
@@ -32,8 +37,8 @@ public class SilentMonster : MonoBehaviour
     void Start()
     {
         agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
-        player = FindObjectOfType<PlayerMovement>().transform;
-        playerScript = FindObjectOfType<PlayerMovement>();
+        player = FindObjectOfType<BasePlayerMovement>().transform;
+        playerScript = FindObjectOfType<BasePlayerMovement>();
         nextPatrolTime = Time.time + Random.Range(minPatrolDelay, maxPatrolDelay);
         if (patrolPoints.Length > 0)
             GoToNextPatrolPoint();
@@ -41,7 +46,7 @@ public class SilentMonster : MonoBehaviour
 
     void Update()
     {
-        if (hasVoiceTrigger || IsPlayerInVisionCone())
+        if (hasVoiceTrigger || CanDetectPlayer())
         {
             ChasePlayer();
         }
@@ -53,8 +58,10 @@ public class SilentMonster : MonoBehaviour
         CheckForDamage();
     }
 
-    bool IsPlayerInVisionCone()
+    bool CanDetectPlayer()
     {
+        if (playerScript == null) return false;
+
         Vector3 directionToPlayer = player.position - transform.position;
         float distance = directionToPlayer.magnitude;
 
@@ -62,6 +69,19 @@ public class SilentMonster : MonoBehaviour
 
         float angle = Vector3.Angle(transform.forward, directionToPlayer);
         if (angle > 45f) return false;
+
+        if (playerScript is BlindPlayer blindPlayer)
+        {
+            if (!blindPlayer.IsInVisionCone(directionToPlayer))
+                return false;
+            if (distance > 5f)
+                return false;
+        }
+        else if (playerScript is DeafPlayer)
+        {
+            distance *= deafReducedDetection;
+            if (distance > visionRadius) return false;
+        }
 
         Ray ray = new Ray(transform.position + Vector3.up * 1.6f, directionToPlayer.normalized);
         if (Physics.Raycast(ray, distance, walkableLayers))

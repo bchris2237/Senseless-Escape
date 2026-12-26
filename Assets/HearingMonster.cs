@@ -19,9 +19,15 @@ public class HearingMonster : MonoBehaviour
     public float damageRadius = 1.5f;
     public float damageCooldown = 1f;
 
+    [Header("Impairment Detection")]
+    public float blindPlayerVolumeMultiplier = 2f;
+    public float mutePlayerVolumeMultiplier = 1.5f;
+    public float deafPlayerVolumeMultiplier = 0.7f;
+
     private UnityEngine.AI.NavMeshAgent agent;
     private Transform player;
-    private PlayerMovement playerScript;
+    private BasePlayerMovement playerScript;
+    private MonsterDetection detection;
     private int currentPatrolIndex = 0;
     private float nextPatrolTime;
     private Vector3 lastPatrolPoint;
@@ -30,8 +36,9 @@ public class HearingMonster : MonoBehaviour
     void Start()
     {
         agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
-        player = FindObjectOfType<PlayerMovement>().transform;
-        playerScript = FindObjectOfType<PlayerMovement>();
+        player = FindObjectOfType<BasePlayerMovement>().transform;
+        playerScript = FindObjectOfType<BasePlayerMovement>();
+        detection = GetComponent<MonsterDetection>();
         nextPatrolTime = Time.time + Random.Range(minPatrolDelay, maxPatrolDelay);
         if (patrolPoints.Length > 0)
             GoToNextPatrolPoint();
@@ -55,6 +62,8 @@ public class HearingMonster : MonoBehaviour
 
     float CalculatePlayerSoundVolume()
     {
+        if (playerScript == null) return 0f;
+
         float distance = Vector3.Distance(transform.position, player.position);
         if (distance > hearingRadius) return 0f;
 
@@ -62,6 +71,19 @@ public class HearingMonster : MonoBehaviour
 
         if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
             volume *= 1.5f;
+
+        if (playerScript is BlindPlayer)
+        {
+            volume *= blindPlayerVolumeMultiplier;
+        }
+        else if (playerScript is MutePlayer)
+        {
+            volume *= mutePlayerVolumeMultiplier;
+        }
+        else if (playerScript is DeafPlayer)
+        {
+            volume *= deafPlayerVolumeMultiplier;
+        }
 
         return volume;
     }
