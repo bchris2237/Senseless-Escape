@@ -18,7 +18,6 @@ public class SilentMonster : MonoBehaviour
 
     [Header("Damage Settings")]
     public float damageRadius = 1.5f;
-    public int damagePerHit = 33;
     public float damageCooldown = 1f;
 
     private UnityEngine.AI.NavMeshAgent agent;
@@ -99,7 +98,7 @@ public class SilentMonster : MonoBehaviour
         {
             if (playerScript != null && playerScript.currentHealth > 0)
             {
-                playerScript.TakeDamage(damagePerHit);
+                playerScript.TakeThirdDamage();
                 lastDamageTime = Time.time;
             }
         }

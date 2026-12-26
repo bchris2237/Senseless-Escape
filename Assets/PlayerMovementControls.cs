@@ -210,6 +210,12 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    public void TakeThirdDamage()
+    {
+        int damage = Mathf.CeilToInt(maxHealth / 3f);
+        TakeDamage(damage);
+    }
+
     public void Die()
     {
         currentLives--;
