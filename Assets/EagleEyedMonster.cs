@@ -15,15 +15,20 @@ public class EagleEyedMonster : MonoBehaviour
     public float patrolSpeed = 2f;
     public float chaseSpeed = 8f;
     public Vector3[] patrolPoints;
+    public float minPatrolDelay = 1f;
+    public float maxPatrolDelay = 3f;
 
     private UnityEngine.AI.NavMeshAgent agent;
     private Transform player;
     private int currentPatrolIndex = 0;
+    private float nextPatrolTime;
+    private Vector3 lastPatrolPoint;
 
     void Start()
     {
         agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
         player = FindObjectOfType<PlayerMovement>().transform;
+        nextPatrolTime = Time.time + Random.Range(minPatrolDelay, maxPatrolDelay);
         if (patrolPoints.Length > 0)
             GoToNextPatrolPoint();
     }
@@ -88,23 +93,31 @@ public class EagleEyedMonster : MonoBehaviour
 
         if (patrolPoints.Length == 0) return;
 
-        if (!IsCurrentlyPatrolling() && Vector3.Distance(transform.position, patrolPoints[currentPatrolIndex]) < 2f)
+        if (Vector3.Distance(transform.position, lastPatrolPoint) < 1.5f && Time.time >= nextPatrolTime)
         {
-            currentPatrolIndex = (currentPatrolIndex + 1) % patrolPoints.Length;
+            int newIndex;
+            do
+            {
+                newIndex = Random.Range(0, patrolPoints.Length);
+            } while (patrolPoints.Length > 1 && newIndex == currentPatrolIndex);
+
+            currentPatrolIndex = newIndex;
+            lastPatrolPoint = patrolPoints[currentPatrolIndex];
+            nextPatrolTime = Time.time + Random.Range(minPatrolDelay, maxPatrolDelay);
         }
 
         agent.SetDestination(patrolPoints[currentPatrolIndex]);
     }
 
-    bool IsCurrentlyPatrolling()
-    {
-        return agent.speed == patrolSpeed && patrolPoints.Length > 0;
-    }
-
     void GoToNextPatrolPoint()
     {
-        if (patrolPoints.Length > 0)
-            agent.SetDestination(patrolPoints[currentPatrolIndex]);
+        if (patrolPoints.Length == 0) return;
+
+        int newIndex = Random.Range(0, patrolPoints.Length);
+        currentPatrolIndex = newIndex;
+        lastPatrolPoint = patrolPoints[currentPatrolIndex];
+        nextPatrolTime = Time.time + Random.Range(minPatrolDelay, maxPatrolDelay);
+        agent.SetDestination(patrolPoints[currentPatrolIndex]);
     }
 
     private void OnDrawGizmosSelected()
