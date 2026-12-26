@@ -13,13 +13,12 @@ public class DeafPlayer : BasePlayerMovement
     public LayerMask threatLayers = 1;
 
     private Material flashMaterial;
-    private float lastThreatCheck = 0f;
+    private float flashEndTime = 0f;
 
     void Start()
     {
-        base.Start();
-
-        if (audioListener != null) audioListener.volume = audioVolume;
+        InitBasePlayer();
+        AudioListener.volume = audioVolume;
 
         CreateFlashMaterial();
         Debug.Log("Player is DEAF - Audio muffled, visual cues needed");
@@ -45,7 +44,8 @@ public class DeafPlayer : BasePlayerMovement
         Camera cam = Camera.main;
         if (cam != null && flashMaterial != null)
         {
-            cam.RenderWithShader(flashMaterial, "Hidden/Internal-Colormask");
+            cam.backgroundColor = threatIndicatorColor;
+            flashEndTime = Time.time + 0.3f;
             Invoke("ClearFlash", 0.3f);
         }
     }

@@ -20,17 +20,19 @@ public class BlindPlayer : BasePlayerMovement
 
     void Start()
     {
-        base.Start();
-
-        if (audioListener != null) audioListener.volume = 0.3f;
-
+        InitBasePlayer();
+        AudioListener.volume = 0.3f;
         nextBlinkTime = Time.time + Random.Range(blinkIntervalMin, blinkIntervalMax);
         Debug.Log("Player is BLIND - Tunnel vision active");
     }
 
     void Update()
     {
-        base.Update();
+        HandleMouseLook();
+        HandleInput();
+        CheckGrounded();
+        MoveCharacter();
+        ApplyGravity();
         UpdateBlindEffects();
     }
 

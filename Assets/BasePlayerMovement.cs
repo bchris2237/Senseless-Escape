@@ -40,7 +40,7 @@ public class BasePlayerMovement : MonoBehaviour
         Instance = this;
     }
 
-    void Start()
+    protected virtual void InitBasePlayer()
     {
         controller = GetComponent<CharacterController>();
         originalHeight = controller.height;
@@ -55,7 +55,6 @@ public class BasePlayerMovement : MonoBehaviour
         }
 
         currentHealth = maxHealth;
-        currentLives = maxLives;
 
         if (cameraTarget == null)
         {
@@ -69,16 +68,7 @@ public class BasePlayerMovement : MonoBehaviour
         }
     }
 
-    void Update()
-    {
-        HandleMouseLook();
-        HandleInput();
-        CheckGrounded();
-        MoveCharacter();
-        ApplyGravity();
-    }
-
-    void HandleMouseLook()
+    protected virtual void HandleMouseLook()
     {
         if (cameraTarget == null) return;
 
@@ -94,7 +84,7 @@ public class BasePlayerMovement : MonoBehaviour
         cameraTarget.localRotation = Quaternion.Euler(xRotation, 0, 0);
     }
 
-    void CheckGrounded()
+    protected virtual void CheckGrounded()
     {
         Ray groundRay = new Ray(transform.position + Vector3.up * 0.1f, Vector3.down);
         isGrounded = Physics.Raycast(groundRay, out RaycastHit hit, 1.1f, 1);
@@ -105,13 +95,13 @@ public class BasePlayerMovement : MonoBehaviour
         }
     }
 
-    void HandleInput()
+    protected virtual void HandleInput()
     {
         isSprinting = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
         isCrouching = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
     }
 
-    void MoveCharacter()
+    protected virtual void MoveCharacter()
     {
         float moveX = Input.GetAxisRaw("Horizontal");
         float moveZ = Input.GetAxisRaw("Vertical");
@@ -143,7 +133,7 @@ public class BasePlayerMovement : MonoBehaviour
         controller.Move(move * targetSpeed * Time.deltaTime);
     }
 
-    void ApplyGravity()
+    protected virtual void ApplyGravity()
     {
         if (!isGrounded)
         {
@@ -172,8 +162,8 @@ public class BasePlayerMovement : MonoBehaviour
 
     public virtual void Die()
     {
-        currentLives--;
-        if (currentLives > 0)
+        maxLives--;
+        if (maxLives > 0)
         {
             currentHealth = maxHealth;
         }

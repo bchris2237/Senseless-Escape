@@ -19,7 +19,7 @@ public class MutePlayer : BasePlayerMovement
 
     void Start()
     {
-        base.Start();
+        InitBasePlayer();
 
         audioSource = GetComponent<AudioSource>();
         if (audioSource == null)
@@ -32,7 +32,11 @@ public class MutePlayer : BasePlayerMovement
 
     void Update()
     {
-        base.Update();
+        HandleMouseLook();
+        HandleInput();
+        CheckGrounded();
+        MoveCharacter();
+        ApplyGravity();
         UpdateMuteMechanics();
     }
 
