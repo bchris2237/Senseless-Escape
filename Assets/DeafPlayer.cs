@@ -15,7 +15,7 @@ public class DeafPlayer : BasePlayerMovement
     private Material flashMaterial;
     private float lastThreatCheck = 0f;
 
-    protected override void Start()
+    void Start()
     {
         base.Start();
 
@@ -67,10 +67,5 @@ public class DeafPlayer : BasePlayerMovement
     public bool DetectThreat()
     {
         return Physics.CheckSphere(transform.position, threatDetectionRadius, threatLayers);
-    }
-
-    protected override void TakeDamage(int damage)
-    {
-        base.TakeDamage(damage);
     }
 }

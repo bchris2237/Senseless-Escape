@@ -17,7 +17,7 @@ public class MutePlayer : BasePlayerMovement
     private AudioSource audioSource;
     private bool isCurrentlyMakingSound = false;
 
-    protected override void Start()
+    void Start()
     {
         base.Start();
 
@@ -103,10 +103,5 @@ public class MutePlayer : BasePlayerMovement
     public float GetVoiceImitationWindow()
     {
         return voiceImitationWindow;
-    }
-
-    public override void TakeDamage(int damage)
-    {
-        base.TakeDamage(damage);
     }
 }

@@ -18,7 +18,7 @@ public class BlindPlayer : BasePlayerMovement
     private bool isInBlink = false;
     private float blinkEndTime = 0f;
 
-    protected override void Start()
+    void Start()
     {
         base.Start();
 
@@ -91,10 +91,5 @@ public class BlindPlayer : BasePlayerMovement
     public bool CanDetectAtDistance(float distance)
     {
         return distance <= blindVisionDistance;
-    }
-
-    protected override void TakeDamage(int damage)
-    {
-        base.TakeDamage(damage);
     }
 }
