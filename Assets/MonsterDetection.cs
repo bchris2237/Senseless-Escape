@@ -107,7 +107,7 @@ public class MonsterDetection : MonoBehaviour
             Vector3 direction = (soundPosition - transform.position).normalized;
             Vector3 chaseDestination = soundPosition;
 
-            NavMeshAgent agent = GetComponent<NavMeshAgent>();
+            UnityEngine.AI.NavMeshAgent agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
             if (agent != null)
             {
                 agent.SetDestination(chaseDestination);
@@ -119,7 +119,7 @@ public class MonsterDetection : MonoBehaviour
     {
         if (player != null)
         {
-            NavMeshAgent agent = GetComponent<NavMeshAgent>();
+            UnityEngine.AI.NavMeshAgent agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
             if (agent != null)
             {
                 agent.SetDestination(player.position);
