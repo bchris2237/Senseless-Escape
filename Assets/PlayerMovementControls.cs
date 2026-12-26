@@ -8,12 +8,11 @@ public class PlayerMovement : MonoBehaviour
     public float sprintSpeed = 8f;
     public float crouchSpeed = 2f;
     public float gravity = -9.81f;
-    public float jumpHeight = 2f;
 
-    [Header("Ground Detection")]
-    public Transform groundCheck;
-    public float groundDistance = 0.4f;
-    public LayerMask groundMask;
+    [Header("Interaction Settings")]
+    public float interactionRange = 3f;
+    public LayerMask interactableMask = 1;
+    public Transform interactionPoint;
 
     private CharacterController controller;
     private Vector3 velocity;
@@ -30,15 +29,17 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        CheckGrounded();
         HandleInput();
+        CheckGrounded();
         MoveCharacter();
         ApplyGravity();
+        HandleInteraction();
     }
 
     void CheckGrounded()
     {
-        isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
+        Ray groundRay = new Ray(transform.position + Vector3.up * 0.1f, Vector3.down);
+        isGrounded = Physics.Raycast(groundRay, out RaycastHit hit, 1.1f, interactableMask);
 
         if (isGrounded && velocity.y < 0)
         {
@@ -92,5 +93,23 @@ public class PlayerMovement : MonoBehaviour
         }
 
         controller.Move(velocity * Time.deltaTime);
+    }
+
+    void HandleInteraction()
+    {
+        if (Input.GetMouseButtonDown(1))
+        {
+            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+            RaycastHit hit;
+
+            if (Physics.Raycast(ray, out hit, interactionRange, interactableMask))
+            {
+                Interactable interactable = hit.collider.GetComponent<Interactable>();
+                if (interactable != null)
+                {
+                    interactable.Interact(this);
+                }
+            }
+        }
     }
 }
