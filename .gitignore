@@ -1,0 +1,40 @@
+# Unity
+[Librar]
+[TEm]
+# Uncomment this when you have finished your build.
+#/*/Build/
+# Uncomment this when you have finished your build.
+#/*/Build*.pdb/
+# Uncomment this when you have finished your build.
+#/*/Build*.suo/
+# Uncomment this when you have finished your build.
+#/*/Obj/
+# Uncomment this when you have finished your build.
+#/*/bin/
+# Uncomment this when you have finished your build.
+#/*/csproj/
+# *.sln
+# *.suo
+# *.user
+# *.userprefs
+# *.pidb
+# *.booproj
+# *.svd
+# *.svn
+# assets/*
+# Assets/*/Standard Assets/
+# Assets/AssetStoreTools*
+# Temp/
+# .vs/
+# *.csproj
+# *.unityproj
+# *.sln
+# *.suo
+# *.user
+# *.userprefs
+# *.pidb
+# *.booproj
+# *.svd
+# *.svn
+# *.git
+# *.gitignore
