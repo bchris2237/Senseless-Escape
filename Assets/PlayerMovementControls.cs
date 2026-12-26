@@ -14,6 +14,16 @@ public class PlayerMovement : MonoBehaviour
     public LayerMask interactableMask = 1;
     public Transform interactionPoint;
 
+    [Header("Health & Lives")]
+    public int maxHealth = 100;
+    public int currentHealth;
+    public int maxLives = 3;
+    public int currentLives;
+    public bool isHardcore = false;
+
+    [Header("References")]
+    public UnityEngine.UI.Slider healthSlider;
+
     private CharacterController controller;
     private Vector3 velocity;
     private bool isGrounded;
@@ -25,6 +35,15 @@ public class PlayerMovement : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         originalHeight = controller.height;
+
+        if (isHardcore)
+        {
+            maxHealth = 110;
+            maxLives = 1;
+        }
+
+        currentHealth = maxHealth;
+        currentLives = maxLives;
     }
 
     void Update()
@@ -111,5 +130,35 @@ public class PlayerMovement : MonoBehaviour
                 }
             }
         }
+    }
+
+    public void TakeDamage(int damage)
+    {
+        currentHealth -= damage;
+        if (healthSlider != null) healthSlider.value = (float)currentHealth / maxHealth;
+
+        if (currentHealth <= 0)
+        {
+            Die();
+        }
+    }
+
+    public void Die()
+    {
+        currentLives--;
+        if (currentLives > 0)
+        {
+            currentHealth = maxHealth;
+        }
+        else
+        {
+            Debug.Log("Game Over!");
+        }
+    }
+
+    public void Heal(int amount)
+    {
+        currentHealth = Mathf.Min(currentHealth + amount, maxHealth);
+        if (healthSlider != null) healthSlider.value = (float)currentHealth / maxHealth;
     }
 }
