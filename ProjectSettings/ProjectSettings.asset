@@ -834,12 +834,8 @@ PlayerSettings:
   webWasm2023: 1
   webEnableSubmoduleStrippingCompatibility: 0
   webProgressiveAssetLoading: 0
-<<<<<<< HEAD
-  scriptingDefineSymbols: {}
-=======
   scriptingDefineSymbols:
     Standalone: SENTIS_ANALYTICS_ENABLED;APP_UI_EDITOR_ONLY
->>>>>>> 8a243f774d4b2f2d830b8fe9d63723b5802cecab
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:
@@ -937,11 +933,7 @@ PlayerSettings:
   qnxGraphicConfPath: 
   apiCompatibilityLevel: 6
   captureStartupLogs: {}
-<<<<<<< HEAD
-  activeInputHandler: 1
-=======
   activeInputHandler: 2
->>>>>>> 8a243f774d4b2f2d830b8fe9d63723b5802cecab
   windowsGamepadBackendHint: 0
   enableDirectStorage: 0
   cloudProjectId: 7f387212-599d-4192-b6b8-757160beda76
