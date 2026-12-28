@@ -3,5 +3,9 @@
 --- !u!890905787 &1
 VersionControlSettings:
   m_ObjectHideFlags: 0
+<<<<<<< HEAD
   m_Mode: Visible Meta Files
+=======
+  m_Mode: Unity Version Control
+>>>>>>> 8a243f774d4b2f2d830b8fe9d63723b5802cecab
   m_TrackPackagesOutsideProject: 0
