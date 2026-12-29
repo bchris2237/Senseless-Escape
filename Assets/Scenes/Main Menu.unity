@@ -447,6 +447,7 @@ GameObject:
   - component: {fileID: 174562733}
   - component: {fileID: 174562737}
   - component: {fileID: 174562738}
+  - component: {fileID: 174562739}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -562,7 +563,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c3298161f8e3674296b07ed125f3f5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InGameMenu
-  settingsPanel: {fileID: 0}
+  menuKey: 109
+--- !u!114 &174562739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174562732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fce33281a788c2c4abc19762fcb58340, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InGameMenuOverlay
+  menuKey: 109
+  mainMenuCanvas: {fileID: 0}
 --- !u!1 &341749334
 GameObject:
   m_ObjectHideFlags: 0
