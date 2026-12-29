@@ -445,6 +445,8 @@ GameObject:
   - component: {fileID: 174562735}
   - component: {fileID: 174562734}
   - component: {fileID: 174562733}
+  - component: {fileID: 174562737}
+  - component: {fileID: 174562738}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -536,6 +538,31 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &174562737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174562732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04aa8bae9e3f4c41ada789fd3b4731c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &174562738
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174562732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c3298161f8e3674296b07ed125f3f5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InGameMenu
+  settingsPanel: {fileID: 0}
 --- !u!1 &341749334
 GameObject:
   m_ObjectHideFlags: 0
@@ -2962,7 +2989,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: PLay
+  m_text: Play
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1511ce97c7e661c4b9755ec4a8f95dd4, type: 2}
   m_sharedMaterial: {fileID: 7859988730560497170, guid: 1511ce97c7e661c4b9755ec4a8f95dd4, type: 2}
