@@ -489,7 +489,7 @@ Transform:
   m_GameObject: {fileID: 676275117}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -23.158241, y: 9.986282, z: -8.541973}
+  m_LocalPosition: {x: 9.338485, y: 1.7798405, z: 5.62928}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -919,10 +919,11 @@ GameObject:
   - component: {fileID: 1443554986}
   - component: {fileID: 1443554985}
   - component: {fileID: 1443554984}
+  - component: {fileID: 1443554988}
   - component: {fileID: 1443554983}
   - component: {fileID: 1443554987}
   m_Layer: 0
-  m_Name: EnemyPlaceHolder
+  m_Name: Enemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1015,7 +1016,7 @@ Transform:
   m_GameObject: {fileID: 1443554982}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.7359705, y: 5.2900715, z: -4.83064}
+  m_LocalPosition: {x: 9.918666, y: 1.9188306, z: -15.186978}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1050,6 +1051,24 @@ MonoBehaviour:
   onPathCompleted:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1443554988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1443554982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb7b359b577f284495b538806e79688, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageRadius
+  radius: 1
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  removeAllHealth: 1
+  damagePerSecond: 10
 --- !u!1 &1713878497
 GameObject:
   m_ObjectHideFlags: 0
@@ -1177,6 +1196,7 @@ GameObject:
   - component: {fileID: 1846242080}
   - component: {fileID: 1846242079}
   - component: {fileID: 1846242085}
+  - component: {fileID: 1846242086}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1321,7 +1341,7 @@ Transform:
   m_GameObject: {fileID: 1846242078}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.23377, y: 2, z: -2.73562}
+  m_LocalPosition: {x: 9.23377, y: 2, z: 3.2709527}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1363,6 +1383,21 @@ MonoBehaviour:
   safeZoneMask:
     serializedVersion: 2
     m_Bits: 0
+--- !u!114 &1846242086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1846242078}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c22866ce6c0f7324bad5d5dad8297924, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 100
+  health: 0
+  destroyOnDeath: 0
 --- !u!1 &2066884398
 GameObject:
   m_ObjectHideFlags: 0
