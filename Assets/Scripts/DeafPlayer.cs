@@ -17,11 +17,31 @@ public class DeafPlayer : BasePlayerMovement
 
     void Start()
     {
+        // Remote players shouldn't run effects or steal the local camera/listener
+        if (!IsOwner)
+        {
+            Transform camChild = transform.Find("Main Camera");
+            if (camChild != null) camChild.gameObject.SetActive(false);
+            enabled = false;
+            return;
+        }
+
         InitBasePlayer();
         AudioListener.volume = audioVolume;
 
         CreateFlashMaterial();
         Debug.Log("Player is DEAF - Audio muffled, visual cues needed");
+    }
+
+    void Update()
+    {
+        if (!IsOwner) return;
+
+        HandleMouseLook();
+        HandleInput();
+        CheckGrounded();
+        MoveCharacter();
+        ApplyGravity();
     }
 
     void CreateFlashMaterial()

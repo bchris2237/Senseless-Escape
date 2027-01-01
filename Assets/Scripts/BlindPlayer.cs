@@ -38,6 +38,15 @@ public class BlindPlayer : BasePlayerMovement
 
     void Start()
     {
+        // Remote players shouldn't run effects or steal the local camera/listener
+        if (!IsOwner)
+        {
+            Transform camChild = transform.Find("Main Camera");
+            if (camChild != null) camChild.gameObject.SetActive(false);
+            enabled = false;
+            return;
+        }
+
         InitBasePlayer();
         AudioListener.volume = 0.3f;
 
@@ -57,6 +66,8 @@ public class BlindPlayer : BasePlayerMovement
 
     void Update()
     {
+        if (!IsOwner) return;
+
         HandleMouseLook();
         HandleInput();
         CheckGrounded();
@@ -204,8 +215,10 @@ public class BlindPlayer : BasePlayerMovement
         blinkImage.color = color;
     }
 
-    void OnDestroy()
+    public override void OnDestroy()
     {
+        base.OnDestroy();
+
         if (tunnelTexture != null) Destroy(tunnelTexture);
         if (tunnelImage == null && blinkImage == null && cam == null) return;
 

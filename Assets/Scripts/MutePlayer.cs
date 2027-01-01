@@ -19,6 +19,15 @@ public class MutePlayer : BasePlayerMovement
 
     void Start()
     {
+        // Remote players shouldn't run effects or steal the local camera/listener
+        if (!IsOwner)
+        {
+            Transform camChild = transform.Find("Main Camera");
+            if (camChild != null) camChild.gameObject.SetActive(false);
+            enabled = false;
+            return;
+        }
+
         InitBasePlayer();
 
         audioSource = GetComponent<AudioSource>();
@@ -32,6 +41,8 @@ public class MutePlayer : BasePlayerMovement
 
     void Update()
     {
+        if (!IsOwner) return;
+
         HandleMouseLook();
         HandleInput();
         CheckGrounded();

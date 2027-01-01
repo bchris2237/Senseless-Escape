@@ -1055,6 +1055,7 @@ GameObject:
   - component: {fileID: 1874617043}
   - component: {fileID: 1874617042}
   - component: {fileID: 1874617041}
+  - component: {fileID: 1874617044}
   m_Layer: 0
   m_Name: NetworkManager
   m_TagString: Untagged
@@ -1135,6 +1136,18 @@ MonoBehaviour:
     OldPrefabList: []
   RunInBackground: 1
   LogLevel: 1
+--- !u!114 &1874617044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1874617040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2087628a0b82499082d74bc5fdf95fd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &1874617043
 Transform:
   m_ObjectHideFlags: 0

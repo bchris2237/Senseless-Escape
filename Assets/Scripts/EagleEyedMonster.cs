@@ -24,7 +24,7 @@ public class EagleEyedMonster : MonoBehaviour
 
     private UnityEngine.AI.NavMeshAgent agent;
     private Transform player;
-    private PlayerMovement playerScript;
+    private BasePlayerMovement playerScript;
     private int currentPatrolIndex = 0;
     private float nextPatrolTime;
     private Vector3 lastPatrolPoint;
@@ -33,8 +33,8 @@ public class EagleEyedMonster : MonoBehaviour
     void Start()
     {
         agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
-        player = FindObjectOfType<PlayerMovement>().transform;
-        playerScript = FindObjectOfType<PlayerMovement>();
+        player = FindAnyObjectByType<BasePlayerMovement>().transform;
+        playerScript = FindAnyObjectByType<BasePlayerMovement>();
         nextPatrolTime = Time.time + Random.Range(minPatrolDelay, maxPatrolDelay);
         if (patrolPoints.Length > 0)
             GoToNextPatrolPoint();

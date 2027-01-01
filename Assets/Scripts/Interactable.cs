@@ -10,7 +10,7 @@ public abstract class Interactable : MonoBehaviour
     [Tooltip("Distance from player at which interaction is possible")]
     [SerializeField] protected float interactionRange = 3f;
 
-    [Tooltip("Layer mask determining what is interactable (set in PlayerMovement)]")]
+    [Tooltip("Layer mask determining what is interactable (set in BasePlayerMovement)]")]
     [SerializeField] protected LayerMask interactableMask = 1;
 
     [Tooltip("Optional audio clip to play when interacting")]
@@ -23,13 +23,13 @@ public abstract class Interactable : MonoBehaviour
     [SerializeField] protected string interactionMessage = "Interact";
 
     // Cached reference to the player for interaction calls
-    protected PlayerMovement player;
+    protected BasePlayerMovement player;
 
     /// <summary>
     /// Called when the player interacts with this object (e.g., via Primary Fire / Mouse0).
     /// </summary>
     /// <param player="">The player who initiated the interaction.</param>
-    public virtual void Interact(PlayerMovement player)
+    public virtual void Interact(BasePlayerMovement player)
     {
         this.player = player;
 
@@ -66,7 +66,7 @@ public abstract class Interactable : MonoBehaviour
     /// Derived classes should override this method to implement specific interaction logic.
     /// </summary>
     /// <param player="">The player who is interacting.</param>
-    protected abstract void InternalInteract(PlayerMovement player);
+    protected abstract void InternalInteract(BasePlayerMovement player);
 
     /// <summary>
     /// Optional: Called when the player stops looking at / exits the interaction range.
