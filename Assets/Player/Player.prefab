@@ -27,13 +27,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3978874309587014643}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.9942503, y: 2.047033, z: 5.3786826}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4518182650204274788}
-  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &1715659466896860464
 Camera:
   m_ObjectHideFlags: 0
@@ -147,7 +147,8 @@ GameObject:
   m_Component:
   - component: {fileID: 4518182650204274788}
   - component: {fileID: 6361571878143201693}
-  - component: {fileID: 3007671409510568197}
+  - component: {fileID: 3607573510659639512}
+  - component: {fileID: 4696226660633004445}
   - component: {fileID: 1477152403060981975}
   - component: {fileID: 4696226660633004445}
   - component: {fileID: 7265721376613062974}
@@ -200,42 +201,7 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &3007671409510568197
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5512538675551265660}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 30165f28538d5534d82fa8292038fe82, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  walkSpeed: 4
-  sprintSpeed: 8
-  crouchSpeed: 2
-  gravity: -9.81
-  mouseSensitivity: 100
-  cameraTarget: {fileID: 0}
-  interactionRange: 3
-  interactableMask:
-    serializedVersion: 2
-    m_Bits: 1
-  interactionPoint: {fileID: 0}
-  maxHealth: 100
-  currentHealth: 0
-  maxLives: 3
-  currentLives: 0
-  isHardcore: 0
-  healthSlider: {fileID: 0}
-  canHealWhileSafe: 1
-  normalHealRate: 8
-  hardcoreHealRate: 10
-  safeZoneMask:
-    serializedVersion: 2
-    m_Bits: 0
---- !u!114 &1477152403060981975
+--- !u!114 &3607573510659639512
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -335,7 +301,6 @@ GameObject:
   - component: {fileID: 123024265114213070}
   - component: {fileID: 4942178830291667186}
   - component: {fileID: 3634105997223032847}
-  - component: {fileID: 382910421698215103}
   m_Layer: 0
   m_Name: PlayerMesh
   m_TagString: Untagged
@@ -352,7 +317,7 @@ Transform:
   m_GameObject: {fileID: 5970970391823815003}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.9942503, y: 1.5, z: 5.3786826}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -416,29 +381,6 @@ MeshRenderer:
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!136 &3634105997223032847
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5970970391823815003}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!136 &382910421698215103
 CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

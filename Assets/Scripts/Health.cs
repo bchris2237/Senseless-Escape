@@ -23,6 +23,14 @@ public class Health : MonoBehaviour
 
     private void Die()
     {
+        // Players keep their own death flow (lives, respawn, game over)
+        BasePlayerMovement player = GetComponentInParent<BasePlayerMovement>();
+        if (player != null)
+        {
+            player.HandleDeath();
+            return;
+        }
+
         // Turn off every other script on this object
         foreach (MonoBehaviour script in GetComponents<MonoBehaviour>())
         {
