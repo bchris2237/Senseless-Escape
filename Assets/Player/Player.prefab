@@ -148,13 +148,12 @@ GameObject:
   - component: {fileID: 4518182650204274788}
   - component: {fileID: 6361571878143201693}
   - component: {fileID: 3007671409510568197}
-  - component: {fileID: 3607573510659639512}
-  - component: {fileID: 4696226660633004445}
   - component: {fileID: 1477152403060981975}
+  - component: {fileID: 4696226660633004445}
   - component: {fileID: 7265721376613062974}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -236,7 +235,7 @@ MonoBehaviour:
   safeZoneMask:
     serializedVersion: 2
     m_Bits: 0
---- !u!114 &3607573510659639512
+--- !u!114 &1477152403060981975
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -245,29 +244,24 @@ MonoBehaviour:
   m_GameObject: {fileID: 5512538675551265660}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3ebc8312fc1fd354d99c586757497896, type: 3}
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlindPlayer
-  walkSpeed: 4
-  sprintSpeed: 8
-  crouchSpeed: 2
-  gravity: -9.81
-  mouseSensitivity: 100
-  cameraTarget: {fileID: 287247623714864885}
-  maxHealth: 100
-  currentHealth: 0
-  maxLives: 3
-  isHardcore: 0
-  healthSlider: {fileID: 0}
-  audioListener: {fileID: 0}
-  blindVisionAngle: 60
-  blindVisionDistance: 5
-  peripheralVisionMultiplier: 0.3
-  blindVisionColor: {r: 0.06918234, g: 0.060697705, b: 0.060697705, a: 1}
-  edgeSoftness: 0.35
-  blinkIntervalMin: 2
-  blinkIntervalMax: 5
-  blinkDuration: 0.2
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 1576131650
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 0
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!114 &4696226660633004445
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -283,33 +277,6 @@ MonoBehaviour:
   maxHealth: 100
   health: 0
   destroyOnDeath: 0
---- !u!114 &1477152403060981975
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5512538675551265660}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2433310335
-  InScenePlacedSourceGlobalObjectIdHash: 0
-  m_InScenePlacedDisabledByDefault: 0
-  DeferredDespawnTick: 0
-  Ownership: 1
-  AlwaysReplicateAsRoot: 0
-  SynchronizeTransform: 1
-  m_InScenePlaced: 1
-  ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 0
-  SpawnWithObservers: 1
-  DontDestroyWithOwner: 0
-  AutoObjectParentSync: 1
-  SyncOwnerTransformWhenParented: 1
-  AllowOwnerToParent: 0
 --- !u!114 &7265721376613062974
 MonoBehaviour:
   m_ObjectHideFlags: 0
